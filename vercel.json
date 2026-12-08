@@ -1,3 +1,15 @@
 {
-  "cleanUrls": true
+  "builds": [
+    { "src": "board.js", "use": "@vercel/node" },
+    { "src": "reset.js", "use": "@vercel/node" },
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "qr.html", "use": "@vercel/static" },
+    { "src": "qrcode.js", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/board", "dest": "/board.js" },
+    { "src": "/api/reset", "dest": "/reset.js" },
+    { "src": "/qr", "dest": "/qr.html" },
+    { "src": "/", "dest": "/index.html" }
+  ]
 }
