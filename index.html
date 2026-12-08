@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Commitment Board — Astra Mitra Ventura 2027</title>
+  <meta name="description" content="Commitment Board Astra Mitra Ventura 2027 — Growing Better Through Change" />
+  <meta name="theme-color" content="#061226" />
+  <meta property="og:title" content="Commitment Board — Astra Mitra Ventura 2027" />
+  <meta property="og:description" content="Growing Better Through Change" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d254c'/%3E%3Cpath d='M7 19c3-6 5-9 6-6s-2 7 1 6 4-8 6-6-1 6 1 6 3-3 4-4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='7' y='24' width='18' height='2' rx='1' fill='%23f2c94c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Satu unit skala: mengikuti tinggi layar, dibatasi lebar layar.
+       Semua ukuran memakai unit ini agar tampilan selalu pas satu layar penuh. */
+    :root {
+      --u: min(1vh, 0.6vw);
+      --gold: #f2c94c;
+      --gap: calc(var(--u) * 1.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: #f8fafc;
+      background-color: #061226;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        radial-gradient(circle at 50% 15%, #163b75 0%, #0b2042 48%, #061226 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ===== Layout layar penuh ===== */
+    .stage {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: calc(var(--u) * 5);
+      padding: calc(var(--u) * 3.5) calc(var(--u) * 5.5);
+    }
+
+    .left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: calc(var(--u) * 3);
+      min-height: 0;
+    }
+
+    .right {
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--u) * 1.6);
+      min-height: 0;
+    }
+
+    /* ===== Judul ===== */
+    .title {
+      font-size: calc(var(--u) * 6.6);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      background: linear-gradient(180deg, #ffffff 0%, #dce6f5 65%, #b4c6e0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.35));
+    }
+
+    .subtitle {
+      margin-top: calc(var(--u) * 0.6);
+      font-size: calc(var(--u) * 3.9);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .gold { color: var(--gold); }
+
+    .tagline {
+      margin-top: calc(var(--u) * 0.8);
+      font-size: calc(var(--u) * 1.9);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: rgba(191, 219, 254, 0.9);
+    }
+
+    /* ===== Kartu Target ===== */
+    .kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(var(--u) * 1.8);
+    }
+
+    .kpi {
+      position: relative;
+      text-align: center;
+      padding: calc(var(--u) * 2.6) calc(var(--u) * 1.6);
+      border-radius: calc(var(--u) * 1.4);
+      background: linear-gradient(145deg, rgba(20, 52, 102, 0.55), rgba(9, 25, 52, 0.72));
+      border: 1px solid rgba(148, 197, 255, 0.25);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .kpi-val {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: calc(var(--u) * 0.5);
+      line-height: 1;
+    }
+
+    .kpi-val .num {
+      font-size: calc(var(--u) * 4.6);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-val .unit {
+      font-size: calc(var(--u) * 1.9);
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .kpi-label {
+      margin-top: calc(var(--u) * 1.1);
+      font-size: max(9px, calc(var(--u) * 1.4));
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      line-height: 1.3;
+      color: rgba(191, 219, 254, 0.82);
+    }
+
+    .corner {
+      position: absolute;
+      width: calc(var(--u) * 1.1);
+      height: calc(var(--u) * 1.1);
+      border-color: rgba(242, 201, 76, 0.8);
+      pointer-events: none;
+    }
+    .corner.tl { top: calc(var(--u) * .7); left: calc(var(--u) * .7); border-top: 1.5px solid; border-left: 1.5px solid; border-top-left-radius: 3px; }
+    .corner.tr { top: calc(var(--u) * .7); right: calc(var(--u) * .7); border-top: 1.5px solid; border-right: 1.5px solid; border-top-right-radius: 3px; }
+    .corner.bl { bottom: calc(var(--u) * .7); left: calc(var(--u) * .7); border-bottom: 1.5px solid; border-left: 1.5px solid; border-bottom-left-radius: 3px; }
+    .corner.br { bottom: calc(var(--u) * .7); right: calc(var(--u) * .7); border-bottom: 1.5px solid; border-right: 1.5px solid; border-bottom-right-radius: 3px; }
+
+    .foot {
+      font-size: calc(var(--u) * 1.75);
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: 0.01em;
+      color: rgba(191, 219, 254, 0.82);
+    }
+
+    /* ===== Papan Tanda Tangan ===== */
+    .banner {
+      align-self: center;
+      padding: calc(var(--u) * 0.9) calc(var(--u) * 3.2);
+      border-radius: 999px;
+      background: #14376d;
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      font-size: max(11px, calc(var(--u) * 1.75));
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .board {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap);
+      padding: calc(var(--u) * 1.6);
+      background: #f3f6fa;
+      border-radius: calc(var(--u) * 1.8);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .row {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--gap);
+    }
+
+    .slot {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+      min-height: 0;
+      padding: calc(var(--u) * 0.5) calc(var(--u) * 0.7) calc(var(--u) * 0.6);
+      background: #ffffff;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: calc(var(--u) * 1);
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+
+    .slot:hover {
+      border-color: #1d4ed8;
+      background: #f8fbff;
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .slot:focus-visible {
+      outline: 2px solid #1d4ed8;
+      outline-offset: 2px;
+    }
+
+    .slot.signed {
+      border-style: solid;
+      border-color: rgba(29, 78, 216, 0.22);
+    }
+
+    .sig-area {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sig-area img {
+      position: absolute;
+      inset: 4% 3%;
+      width: 94%;
+      height: 92%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .hint {
+      font-size: max(8px, calc(var(--u) * 1.4));
+      font-weight: 500;
+      line-height: 1.15;
+      text-align: center;
+      color: #94a3b8;
+    }
+
+    .sig-line {
+      flex: none;
+      width: 92%;
+      height: 1.5px;
+      margin: calc(var(--u) * 0.3) 0 calc(var(--u) * 0.5);
+      background: #334155;
+    }
+
+    .slot-name {
+      flex: none;
+      width: 100%;
+      font-size: max(9px, calc(var(--u) * 1.6));
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.005em;
+      text-align: center;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.85); box-shadow: 0 0 0 4px rgba(242, 201, 76, 0.85); }
+      70% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(242, 201, 76, 0); }
+      100% { transform: scale(1); box-shadow: none; }
+    }
+    .slot.just-signed { animation: pop .85s ease-out; }
+
+    /* ===== Jendela Tanda Tangan ===== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(2, 6, 23, 0.72);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+    .modal.open { display: flex; }
+
+    .modal-card {
+      width: min(680px, 100%);
+      overflow: hidden;
+      border-radius: 18px;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .modal-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1d4ed8;
+    }
+
+    .modal-name {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .icon-btn {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #64748b;
+      cursor: pointer;
+    }
+    .icon-btn:hover { background: #e2e8f0; color: #0f172a; }
+
+    .modal-body { padding: 18px 20px 20px; }
+
+    .pad-wrap {
+      position: relative;
+      height: min(300px, 42vh);
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      background-color: #ffffff;
+      background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+      background-size: 16px 16px;
+      overflow: hidden;
+    }
+
+    .pad-guide {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 22%;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 4px;
+      text-align: right;
+      font-size: 11px;
+      color: #94a3b8;
+      pointer-events: none;
+      transition: color .2s ease;
+    }
+    .pad-wrap.has-ink .pad-guide { color: transparent; }
+
+    #pad {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .pad-wrap.shake { animation: shake .35s ease; border-color: #f43f5e; }
+
+    .pad-msg {
+      min-height: 18px;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e11d48;
+    }
+
+    .modal-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .foot-right { display: flex; gap: 8px; }
+
+    .btn {
+      border-radius: 10px;
+      padding: 10px 16px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color .15s ease, border-color .15s ease;
+    }
+    .btn-ghost { border: 1px solid #cbd5e1; background: #ffffff; color: #334155; }
+    .btn-ghost:hover { background: #f1f5f9; }
+    .btn-danger { border: 1px solid #fecdd3; background: #fff1f2; color: #be123c; }
+    .btn-danger:hover { background: #ffe4e6; }
+    .btn-danger.armed { background: #e11d48; border-color: #e11d48; color: #ffffff; }
+    .btn-primary { border: 1px solid #1d4ed8; background: #1d4ed8; color: #ffffff; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn[hidden] { display: none; }
+    .btn:disabled { opacity: .6; cursor: wait; }
+
+    .pad-note {
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: #92400e;
+    }
+    .pad-note[hidden] { display: none; }
+
+    /* ===== Status koneksi (kecil, pojok kanan bawah) ===== */
+    .status {
+      position: fixed;
+      right: 12px;
+      bottom: 10px;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(7, 20, 43, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+      pointer-events: none;
+    }
+    .status.show { display: inline-flex; }
+    .status .dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; }
+    .status.ok { opacity: .55; }
+    .status.ok .dot { background: #34d399; }
+    .status.warn { color: #fde68a; border-color: rgba(251, 191, 36, .45); }
+    .status.warn .dot { background: #fbbf24; animation: blink 1s ease-in-out infinite; }
+    @keyframes blink { 50% { opacity: .25; } }
+
+    /* ===== HP / tablet posisi tegak: susun ke bawah & bisa di-scroll ===== */
+    @media (max-width: 900px) and (orientation: portrait), (max-width: 640px) {
+      :root { --u: clamp(5.5px, 1.6vw, 8px); }
+      html, body { height: auto; }
+      body { overflow: auto; min-height: 100vh; }
+      body.modal-open { overflow: hidden; }
+      .stage {
+        height: auto;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--u) * 4.5);
+        padding: calc(var(--u) * 5) calc(var(--u) * 2.5) calc(var(--u) * 6);
+      }
+      .left { text-align: center; }
+      .board .row { flex: none; height: calc(var(--u) * 13); }
+      .slot-name { white-space: normal; overflow-wrap: anywhere; line-height: 1.1; }
+      /* Di HP, tombol hapus disembunyikan agar tanda tangan orang lain tidak terhapus. */
+      #btnDelete { display: none !important; }
+      .foot { order: 3; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <!-- Kolom kiri: judul + target -->
+    <section class="left">
+      <div class="hero">
+        <h1 class="title">Commitment Board</h1>
+        <p class="subtitle">Astra Mitra Ventura <span class="gold">2027</span></p>
+        <p class="tagline">Growing Better Through Change</p>
+      </div>
+
+      <div class="kpis" aria-label="Target Astra Mitra Ventura 2027">
+        <div class="kpi">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="kpi-val"><span class="unit">Rp</span><span class="num">605</span><span class="unit">Bn</span></div>
+          <div class="kpi-label">Total NSA (Incl. Partner)</div>
+        </div>
+        <div class="kpi">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="kpi-val"><span class="unit">Rp</span><span class="num">225</span><span class="unit">Bn</span></div>
+          <div class="kpi-label">NSA AMV</div>
+        </div>
+        <div class="kpi">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="kpi-val"><span class="unit">Rp</span><span class="num">5.5</span><span class="unit">Bn</span></div>
+          <div class="kpi-label">Net Income</div>
+        </div>
+        <div class="kpi">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="kpi-val"><span class="unit">Rp</span><span class="num">3.500</span><span class="unit">Bn</span></div>
+          <div class="kpi-label">Amount Finance</div>
+        </div>
+        <div class="kpi">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="kpi-val"><span class="num">0.5</span><span class="unit">%</span></div>
+          <div class="kpi-label">NPF Gross</div>
+        </div>
+        <div class="kpi">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="kpi-val"><span class="num">2</span><span class="unit">Bn</span></div>
+          <div class="kpi-label">Cash In Recovery</div>
+        </div>
+      </div>
+
+      <p class="foot">Accelerating Growth, Expanding Horizons</p>
+    </section>
+
+    <!-- Kolom kanan: papan tanda tangan -->
+    <section class="right" aria-label="Area tanda tangan">
+      <div class="banner">Yang Bertanda Tangan Di Bawah Ini :</div>
+      <div class="board" id="board"></div>
+    </section>
+  </main>
+
+  <!-- Status koneksi -->
+  <div class="status" id="status" aria-live="polite"><span class="dot"></span><span id="statusText"></span></div>
+
+  <!-- Jendela tanda tangan -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">Tanda Tangan</p>
+          <h3 class="modal-name" id="modalName">Nama</h3>
+        </div>
+        <button type="button" class="icon-btn" id="btnClose" aria-label="Tutup">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="pad-note" id="padNote" hidden>Nama ini sudah ditandatangani. Menyimpan akan mengganti tanda tangan sebelumnya.</p>
+        <div class="pad-wrap" id="padWrap">
+          <div class="pad-guide">Tanda tangan di sini</div>
+          <canvas id="pad"></canvas>
+        </div>
+        <p class="pad-msg" id="padMsg"></p>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" id="btnClear">Ulangi</button>
+          <div class="foot-right">
+            <button type="button" class="btn btn-danger" id="btnDelete" hidden>Hapus TTD</button>
+            <button type="button" class="btn btn-primary" id="btnSave">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Daftar nama per baris (ubah di sini bila perlu) =====
+    const NAMES = [
+      ["Supriyanto", "Adrian Sayoko"],
+      ["GALAXI", "Olivie Ompusunggu", "INDRA WIJAYA S."],
+      ["HARIES HERMAWAN", "NURUDDIN BOENJAMIN", "Wulan Sari N."],
+      ["MES", "Kevin", "Heru", "Garda", "ARGA N.R"],
+      ["FSU", "Anggraini L.C", "ZSM", "MHIS", "ANDRE. P"],
+      ["RAP", "WQD", "PUTRI GALUH C.A", "RNA", "ULFAH"],
+      ["Rashid", "AYA", "VSN", "ARP", "Sapriadi"],
+      ["MIR", "RHA", "WHS", "HSP", "AAP"]
+    ];
+
+    const API_URL = "/api/board";
+    const POLL_MS = 2000;          // cek tanda tangan baru tiap 2 detik
+    const POLL_HIDDEN_MS = 15000;  // lebih jarang saat tab tidak terlihat
+    const LOCAL_KEY = "amv_commitment_board_2027_ttd";
+    const INK = "#0f172a";
+    const LINE_WIDTH = 3.4;
+
+    // mode: "connecting" → "live" (tersinkron lewat server) atau "local" (hanya di perangkat ini)
+    let mode = "connecting";
+    let signatures = {};
+    let since = 0;
+    let pollTimer = null;
+    let pollBusy = false;
+    let pollAgain = false;
+
+    // ===== Status kecil di pojok =====
+    const statusEl = document.getElementById("status");
+    const statusText = document.getElementById("statusText");
+    function setStatus(kind, text) {
+      statusEl.className = "status" + (kind ? " show " + kind : "");
+      statusText.textContent = text || "";
+    }
+
+    // ===== Penyimpanan lokal (dipakai bila server/database tidak tersedia) =====
+    function loadLocal() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LOCAL_KEY) || "{}");
+        return saved && typeof saved === "object" ? saved : {};
+      } catch (e) { return {}; }
+    }
+    function saveLocal() {
+      try { localStorage.setItem(LOCAL_KEY, JSON.stringify(signatures)); } catch (e) {}
+    }
+
+    // ===== Papan =====
+    const board = document.getElementById("board");
+
+    function nameOf(key) {
+      const [r, c] = key.split("-").map(Number);
+      return (NAMES[r] && NAMES[r][c]) || null;
+    }
+
+    function buildSlot(key, name) {
+      const sig = signatures[key];
+      const slot = document.createElement("button");
+      slot.type = "button";
+      slot.className = "slot" + (sig ? " signed" : "");
+      slot.dataset.key = key;
+      slot.setAttribute("aria-label", (sig ? "Ubah tanda tangan " : "Tanda tangan ") + name);
+      slot.addEventListener("click", () => openModal(key));
+
+      const area = document.createElement("div");
+      area.className = "sig-area";
+      if (sig) {
+        const img = new Image();
+        img.src = sig;
+        img.alt = "Tanda tangan " + name;
+        area.appendChild(img);
+      } else {
+        const hint = document.createElement("span");
+        hint.className = "hint";
+        hint.textContent = "Klik untuk TTD";
+        area.appendChild(hint);
+      }
+
+      const line = document.createElement("div");
+      line.className = "sig-line";
+
+      const label = document.createElement("div");
+      label.className = "slot-name";
+      label.textContent = name;
+      label.title = name;
+
+      slot.append(area, line, label);
+      return slot;
+    }
+
+    function renderBoard() {
+      board.textContent = "";
+      NAMES.forEach((row, r) => {
+        const n = row.length;
+        const rowEl = document.createElement("div");
+        rowEl.className = "row";
+        rowEl.style.gridTemplateColumns = "repeat(" + n + ", minmax(0, 1fr))";
+        // Baris berisi 1–2 nama dibuat selebar kotak pada baris 3 nama, posisi di tengah.
+        if (n < 3) rowEl.style.width = "calc((" + n + " * 100% - " + (3 - n) + " * var(--gap)) / 3)";
+        row.forEach((name, c) => rowEl.appendChild(buildSlot(r + "-" + c, name)));
+        board.appendChild(rowEl);
+      });
+      fitNames(board);
+    }
+
+    function refreshSlot(key, animate) {
+      const old = board.querySelector('.slot[data-key="' + key + '"]');
+      const name = nameOf(key);
+      if (!old || !name) return;
+      const fresh = buildSlot(key, name);
+      old.replaceWith(fresh);
+      fitNames(fresh);
+      if (animate && signatures[key]) fresh.classList.add("just-signed");
+    }
+
+    // Kecilkan huruf nama yang terlalu panjang agar tetap terbaca utuh.
+    function fitNames(root) {
+      root.querySelectorAll(".slot-name").forEach((el) => {
+        el.style.fontSize = "";
+        const base = parseFloat(getComputedStyle(el).fontSize);
+        let size = base;
+        while (el.scrollWidth > el.clientWidth + 1 && size > base * 0.6) {
+          size -= 0.5;
+          el.style.fontSize = size + "px";
+        }
+      });
+    }
+
+    function applyChanges(changes, animate) {
+      Object.keys(changes || {}).forEach((key) => {
+        if (!nameOf(key)) return;
+        const img = changes[key];
+        if (img) {
+          if (signatures[key] !== img) {
+            signatures[key] = img;
+            refreshSlot(key, animate);
+          }
+        } else if (signatures[key]) {
+          delete signatures[key];
+          refreshSlot(key, false);
+        }
+      });
+    }
+
+    // ===== Sinkronisasi dengan server =====
+    function startLocal(reason) {
+      mode = "local";
+      clearTimeout(pollTimer);
+      signatures = loadLocal();
+      renderBoard();
+      setStatus("warn", reason === "file"
+        ? "Mode lokal (tanpa sinkron)"
+        : "Mode lokal — database belum terhubung");
+    }
+
+    function schedulePoll(delay) {
+      clearTimeout(pollTimer);
+      if (mode === "local") return;
+      const wait = delay != null ? delay : (document.hidden ? POLL_HIDDEN_MS : POLL_MS);
+      pollTimer = setTimeout(poll, wait);
+    }
+
+    async function poll() {
+      if (mode === "local") return;
+      if (pollBusy) { pollAgain = true; return; }
+      pollBusy = true;
+      let next = null;
+      try {
+        const res = await fetch(API_URL + "?since=" + since, { cache: "no-store" });
+        if ((res.status === 503 || res.status === 404) && mode === "connecting") {
+          startLocal("nodb");
+          return;
+        }
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const v = Number(data.v) || 0;
+        if (v < since) {
+          // Database dikosongkan dari luar: muat ulang semuanya.
+          Object.keys(signatures).forEach((k) => { delete signatures[k]; refreshSlot(k, false); });
+          since = 0;
+          next = 0;
+        } else {
+          applyChanges(data.changes, mode === "live");
+          since = v;
+        }
+        mode = "live";
+        setStatus("ok", "Live");
+      } catch (e) {
+        if (mode !== "local") setStatus("warn", "Koneksi terputus — mencoba lagi…");
+      } finally {
+        pollBusy = false;
+        if (mode !== "local") {
+          if (pollAgain) { pollAgain = false; next = 0; }
+          schedulePoll(next);
+        }
+      }
+    }
+
+    async function sendToServer(key, image) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key: key, image: image || null })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      const v = Number(data.v) || 0;
+      if (v === since + 1) since = v; else schedulePoll(0);
+    }
+
+    async function storeSignature(key, image) {
+      if (mode === "local") {
+        if (image) signatures[key] = image; else delete signatures[key];
+        saveLocal();
+        return;
+      }
+      await sendToServer(key, image);
+      if (image) signatures[key] = image; else delete signatures[key];
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && mode !== "local") schedulePoll(0);
+    });
+
+    // ===== Jendela tanda tangan =====
+    const modal = document.getElementById("modal");
+    const modalName = document.getElementById("modalName");
+    const padWrap = document.getElementById("padWrap");
+    const pad = document.getElementById("pad");
+    const pctx = pad.getContext("2d");
+    const padMsg = document.getElementById("padMsg");
+    const padNote = document.getElementById("padNote");
+    const btnSave = document.getElementById("btnSave");
+    const btnDelete = document.getElementById("btnDelete");
+
+    let activeKey = null;
+    let busy = false;
+    let drawing = false;
+    let dirty = false;
+    let last = null;
+    let lastMid = null;
+    let dpr = 2;
+    let deleteTimer = null;
+
+    function sizePad() {
+      const rect = pad.getBoundingClientRect();
+      dpr = Math.max(window.devicePixelRatio || 1, 2);
+      pad.width = Math.round(rect.width * dpr);
+      pad.height = Math.round(rect.height * dpr);
+      pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      pctx.lineCap = "round";
+      pctx.lineJoin = "round";
+      pctx.lineWidth = LINE_WIDTH;
+      pctx.strokeStyle = INK;
+      pctx.fillStyle = INK;
+    }
+
+    function clearPad() {
+      pctx.save();
+      pctx.setTransform(1, 0, 0, 1, 0, 0);
+      pctx.clearRect(0, 0, pad.width, pad.height);
+      pctx.restore();
+      dirty = false;
+      padWrap.classList.remove("has-ink");
+    }
+
+    function setMsg(text) { padMsg.textContent = text || ""; }
+
+    function setBusy(on, label) {
+      busy = on;
+      btnSave.disabled = on;
+      btnDelete.disabled = on;
+      btnSave.textContent = on && label ? label : "Simpan";
+    }
+
+    function disarmDelete() {
+      clearTimeout(deleteTimer);
+      btnDelete.classList.remove("armed");
+      btnDelete.textContent = "Hapus TTD";
+    }
+
+    function openModal(key) {
+      activeKey = key;
+      modalName.textContent = nameOf(key);
+      const signed = Boolean(signatures[key]);
+      btnDelete.hidden = !signed;
+      padNote.hidden = !signed;
+      disarmDelete();
+      setBusy(false);
+      setMsg("");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      requestAnimationFrame(() => { sizePad(); clearPad(); });
+    }
+
+    function closeModal() {
+      if (busy) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      activeKey = null;
+      drawing = false;
+      disarmDelete();
+    }
+
+    function pointFrom(e) {
+      const rect = pad.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    pad.addEventListener("pointerdown", (e) => {
+      if (e.button > 0 || busy) return;
+      e.preventDefault();
+      try { pad.setPointerCapture(e.pointerId); } catch (_) {}
+      drawing = true;
+      const p = pointFrom(e);
+      last = p;
+      lastMid = p;
+      pctx.beginPath();
+      pctx.arc(p.x, p.y, LINE_WIDTH / 2, 0, Math.PI * 2);
+      pctx.fill();
+      if (!dirty) { dirty = true; padWrap.classList.add("has-ink"); }
+      setMsg("");
+    });
+
+    pad.addEventListener("pointermove", (e) => {
+      if (!drawing) return;
+      e.preventDefault();
+      const events = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
+      events.forEach((ev) => {
+        const p = pointFrom(ev);
+        const mid = { x: (last.x + p.x) / 2, y: (last.y + p.y) / 2 };
+        pctx.beginPath();
+        pctx.moveTo(lastMid.x, lastMid.y);
+        pctx.quadraticCurveTo(last.x, last.y, mid.x, mid.y);
+        pctx.stroke();
+        last = p;
+        lastMid = mid;
+      });
+    });
+
+    function endStroke(e) {
+      if (!drawing) return;
+      drawing = false;
+      pctx.beginPath();
+      pctx.moveTo(lastMid.x, lastMid.y);
+      pctx.lineTo(last.x, last.y);
+      pctx.stroke();
+      try { pad.releasePointerCapture(e.pointerId); } catch (_) {}
+    }
+    pad.addEventListener("pointerup", endStroke);
+    pad.addEventListener("pointercancel", endStroke);
+
+    // Potong ruang kosong di sekitar coretan agar tanda tangan tampil besar di kotaknya.
+    function exportSignature() {
+      const w = pad.width, h = pad.height;
+      const data = pctx.getImageData(0, 0, w, h).data;
+      let x0 = w, y0 = h, x1 = -1, y1 = -1;
+      for (let y = 0; y < h; y++) {
+        const rowStart = y * w * 4;
+        for (let x = 0; x < w; x++) {
+          if (data[rowStart + x * 4 + 3] > 10) {
+            if (x < x0) x0 = x;
+            if (x > x1) x1 = x;
+            if (y < y0) y0 = y;
+            if (y > y1) y1 = y;
+          }
+        }
+      }
+      if (x1 < 0) return null;
+
+      // Beri jarak, dan ukuran minimum supaya coretan kecil tidak diperbesar berlebihan.
+      const margin = Math.round(8 * dpr);
+      let cw = x1 - x0 + 1 + margin * 2;
+      let ch = y1 - y0 + 1 + margin * 2;
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      cw = Math.max(cw, Math.round(w * 0.3));
+      ch = Math.max(ch, Math.round(h * 0.35));
+      const sx = Math.round(cx - cw / 2), sy = Math.round(cy - ch / 2);
+
+      const scale = Math.min(1, 600 / Math.max(cw, ch));
+      const out = document.createElement("canvas");
+      out.width = Math.max(1, Math.round(cw * scale));
+      out.height = Math.max(1, Math.round(ch * scale));
+      const o = out.getContext("2d");
+      o.imageSmoothingQuality = "high";
+      o.drawImage(pad, sx, sy, cw, ch, 0, 0, out.width, out.height);
+      return out.toDataURL("image/png");
+    }
+
+    document.getElementById("btnClear").addEventListener("click", () => {
+      if (busy) return;
+      clearPad();
+      setMsg("");
+    });
+
+    btnSave.addEventListener("click", async () => {
+      if (!activeKey || busy) return;
+      const img = dirty ? exportSignature() : null;
+      if (!img) {
+        setMsg("Silakan tanda tangan terlebih dahulu.");
+        padWrap.classList.remove("shake");
+        void padWrap.offsetWidth;
+        padWrap.classList.add("shake");
+        return;
+      }
+      const key = activeKey;
+      setBusy(true, "Menyimpan…");
+      try {
+        await storeSignature(key, img);
+      } catch (e) {
+        setBusy(false);
+        setMsg("Gagal menyimpan. Periksa koneksi internet lalu tekan Simpan lagi.");
+        return;
+      }
+      setBusy(false);
+      closeModal();
+      refreshSlot(key, true);
+    });
+
+    // Hapus perlu dua kali klik supaya tidak terhapus tanpa sengaja.
+    btnDelete.addEventListener("click", async () => {
+      if (!activeKey || busy) return;
+      if (!btnDelete.classList.contains("armed")) {
+        btnDelete.classList.add("armed");
+        btnDelete.textContent = "Klik lagi untuk hapus";
+        deleteTimer = setTimeout(disarmDelete, 3000);
+        return;
+      }
+      const key = activeKey;
+      clearTimeout(deleteTimer);
+      setBusy(true);
+      try {
+        await storeSignature(key, null);
+      } catch (e) {
+        setBusy(false);
+        disarmDelete();
+        setMsg("Gagal menghapus. Periksa koneksi internet lalu coba lagi.");
+        return;
+      }
+      setBusy(false);
+      closeModal();
+      refreshSlot(key, false);
+    });
+
+    document.getElementById("btnClose").addEventListener("click", closeModal);
+    modal.addEventListener("pointerdown", (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && activeKey) closeModal(); });
+    padWrap.addEventListener("animationend", () => padWrap.classList.remove("shake"));
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        fitNames(board);
+        if (activeKey && !dirty) { sizePad(); clearPad(); }
+      }, 150);
+    });
+
+    // ===== Mulai =====
+    renderBoard();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitNames(board));
+    if (location.protocol === "file:") {
+      startLocal("file");
+    } else {
+      poll();
+    }
+  </script>
+</body>
+</html>
