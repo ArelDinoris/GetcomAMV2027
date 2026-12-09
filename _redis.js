@@ -71,7 +71,11 @@ return out
 `;
 
 // Simpan (atau hapus bila gambar kosong) satu tanda tangan, lalu naikkan versi.
+// ARGV[3] = '0' berarti jangan menimpa tanda tangan yang sudah ada (hasil -1).
 const WRITE_SCRIPT = `
+if ARGV[3] == '0' and ARGV[2] ~= '' and redis.call('HEXISTS', KEYS[2], ARGV[1]) == 1 then
+  return -1
+end
 local v = redis.call('INCR', KEYS[1])
 if ARGV[2] == '' then
   redis.call('HDEL', KEYS[2], ARGV[1])

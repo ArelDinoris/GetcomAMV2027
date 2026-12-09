@@ -12,7 +12,7 @@ const {
 
 const KEY_PATTERN = /^\d{1,2}-\d{1,2}$/;
 const IMAGE_PREFIX = "data:image/png;base64,";
-const MAX_IMAGE_LENGTH = 400000;
+const MAX_IMAGE_LENGTH = 700000;
 
 module.exports = async function handler(req, res) {
   if (!isConfigured()) {
@@ -51,8 +51,12 @@ module.exports = async function handler(req, res) {
           return sendJson(res, 400, { error: "invalid-image" });
         }
       }
-      const v = await runScript(WRITE_SCRIPT, [key, image]);
-      return sendJson(res, 200, { v: Number(v) || 0 });
+      const overwrite = body.overwrite === false ? "0" : "1";
+      const v = Number(await runScript(WRITE_SCRIPT, [key, image, overwrite]));
+      if (v === -1) {
+        return sendJson(res, 409, { error: "already-signed" });
+      }
+      return sendJson(res, 200, { v: v || 0 });
     }
 
     res.setHeader("Allow", "GET, POST");
