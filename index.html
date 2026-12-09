@@ -288,7 +288,7 @@
 
     /* Baris berisi 6 nama: jarak antarkotak lebih rapat. */
     .row.dense { column-gap: calc(var(--u) * 1.6); }
-    /* Ukuran huruf nama ikut lebar kotaknya, sehingga nama panjang tetap satu baris (juga di PDF). */
+    /* Ukuran huruf nama ikut lebar kotaknya, sehingga nama panjang tetap satu baris. */
     .slot { container-type: inline-size; }
     .slot-name { font-size: max(8px, min(calc(var(--u) * 1.45), 9.2cqw)); }
 
@@ -504,56 +504,9 @@
       .hint { display: block; }
       /* Di HP, tombol hapus disembunyikan agar tanda tangan orang lain tidak terhapus. */
       #btnDelete { display: none !important; }
-      .pdf-btn { display: none !important; }
       .foot { order: 3; }
     }
 
-    /* ===== Tombol Simpan PDF (muncul saat mouse digerakkan) ===== */
-    .pdf-btn {
-      position: fixed;
-      top: 10px;
-      right: 12px;
-      z-index: 40;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(7, 20, 43, 0.85);
-      color: #f8fafc;
-      font: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .25s ease, background-color .15s ease;
-    }
-    body.show-tools .pdf-btn,
-    .pdf-btn:focus-visible { opacity: 1; pointer-events: auto; }
-    .pdf-btn:hover { background: #14376d; }
-
-    /* ===== Simpan sebagai PDF: satu halaman 16:9 (1920×1080), teks tetap tajam saat diperbesar ===== */
-    @page { size: 1920px 1080px; margin: 0; }
-    @media print {
-      :root { --u: 10.8px; }
-      html, body { width: 1920px; height: 1080px; overflow: hidden; }
-      body {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        background-size: 36px 36px, 36px 36px, 1920px 1080px;
-      }
-      .stage { width: 1920px; height: 1080px; }
-      .title {
-        background: none;
-        -webkit-text-fill-color: #eef3fb;
-        color: #eef3fb;
-        filter: none;
-      }
-      .status, .pdf-btn, .modal { display: none !important; }
-      .hint { display: none !important; }
-      .slot:hover { background: transparent; }
-      .slot-name { white-space: normal; text-overflow: clip; }
-      .slot.just-signed { animation: none; }
-    }
   </style>
 </head>
 <body>
@@ -608,9 +561,6 @@
     </section>
   </main>
 
-  <!-- Tombol simpan PDF -->
-  <button type="button" class="pdf-btn" id="btnPdf" title="Simpan papan sebagai PDF">Simpan PDF</button>
-
   <!-- Status koneksi -->
   <div class="status" id="status" aria-live="polite"><span class="dot"></span><span id="statusText"></span></div>
 
@@ -664,7 +614,7 @@
     const POLL_HIDDEN_MS = 15000;  // lebih jarang saat tab tidak terlihat
     const LOCAL_KEY = "amv_commitment_board_2027_ttd";
     const INK = "#1e3a8a";
-    const SIG_MAX_PX = 900; // resolusi gambar tanda tangan (sisi terpanjang), cukup tajam untuk PDF HD
+    const SIG_MAX_PX = 900; // resolusi gambar tanda tangan (sisi terpanjang)
     const LINE_WIDTH = 3.4;
 
     // mode: "connecting" → "live" (tersinkron lewat server) atau "local" (hanya di perangkat ini)
@@ -1144,23 +1094,6 @@
         fitNames(board);
         if (activeKey && !dirty) { sizePad(); clearPad(); }
       }, 150);
-    });
-
-    // ===== Simpan PDF =====
-    // Membuka dialog cetak browser; pilih "Save as PDF" / "Simpan sebagai PDF".
-    // Teks tersimpan sebagai vektor sehingga tetap tajam saat PDF diperbesar.
-    document.getElementById("btnPdf").addEventListener("click", () => window.print());
-    window.addEventListener("beforeprint", () => {
-      board.querySelectorAll(".slot-name").forEach((el) => { el.style.fontSize = ""; });
-    });
-    window.addEventListener("afterprint", () => fitNames(board));
-
-    // Tombol PDF hanya muncul sebentar saat mouse digerakkan, agar layar acara tetap bersih.
-    let toolsTimer = null;
-    document.addEventListener("mousemove", () => {
-      document.body.classList.add("show-tools");
-      clearTimeout(toolsTimer);
-      toolsTimer = setTimeout(() => document.body.classList.remove("show-tools"), 3000);
     });
 
     // ===== Mulai =====
